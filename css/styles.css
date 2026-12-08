@@ -1611,3 +1611,125 @@ body,
         min-height: 0;
     }
 }
+
+/* Лабораторная работа №13: поиск проектов, валидация и связь услуг с формой. */
+.search-field {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.search-controls {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+.search-controls input {
+    flex: 1 1 16rem;
+    min-width: 0;
+    min-height: 2.8rem;
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: .7rem 1rem;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+}
+
+.search-controls input:focus-visible,
+.search-controls button:focus-visible,
+.service-action:focus-visible {
+    outline: 3px solid #b6a3ff;
+    outline-offset: 2px;
+}
+
+.service-action {
+    align-self: flex-start;
+    margin-top: 1rem;
+}
+
+.contact-form select {
+    border: 1px solid #57546e;
+    border-radius: .7rem;
+    padding: 1rem;
+    background: #302e49;
+    color: white;
+    font: inherit;
+}
+
+.contact-form input.invalid,
+.contact-form select.invalid,
+.contact-form textarea.invalid {
+    border: 2px solid #ff8d9d;
+}
+
+.contact-form input.valid,
+.contact-form select.valid,
+.contact-form textarea.valid {
+    border: 2px solid #70d9aa;
+}
+
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 2px solid #c7b7ff;
+    outline-offset: 2px;
+}
+
+.contact-form .field-error {
+    min-height: 1em;
+    color: #ffc4cf;
+}
+
+.message-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #c6c3d6;
+    font-size: .78rem;
+}
+
+.agreement-label {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    line-height: 1.5;
+}
+
+.agreement-label input {
+    flex: 0 0 auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: .15rem 0 0;
+    accent-color: #a18aff;
+}
+
+.form-feedback:empty {
+    display: none;
+}
+
+.form-feedback.error {
+    color: #ffc4cf;
+}
+
+.form-feedback.success {
+    padding: .9rem 1rem;
+    border: 1px solid #70d9aa;
+    border-radius: .7rem;
+    background: #193c35;
+    color: #b7f5d7;
+}
+
+@media (max-width: 38rem) {
+    .search-field,
+    .search-controls,
+    .search-controls input {
+        width: 100%;
+    }
+
+    .search-controls button {
+        width: 100%;
+    }
+}

@@ -15,9 +15,9 @@ const developer = {
   skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
   // ЛР №9 (Задание 11): массив объектов услуг
   services: [
-    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
-    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
-    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой.", value: "landing" },
+    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера.", value: "responsive" },
+    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы.", value: "interactive" }
   ]
 };
 
@@ -283,15 +283,17 @@ function createServiceCard(service, index) {
   description.classList.add("card-text");
   description.textContent = service.description;
 
-  const arrow = document.createElement("span");
-  arrow.classList.add("card-arrow");
-  arrow.textContent = "↗";
+  const orderButton = document.createElement("button");
+  orderButton.classList.add("button", "button-outline", "service-action");
+  orderButton.type = "button";
+  orderButton.textContent = "Заказать ↗";
+  orderButton.dataset.service = service.value;
 
   card.appendChild(icon);
   card.appendChild(number);
   card.appendChild(title);
   card.appendChild(description);
-  card.appendChild(arrow);
+  card.appendChild(orderButton);
   return card;
 }
 
@@ -529,7 +531,20 @@ const sortSelect = document.querySelector("#sort");
 const projectCount = document.querySelector("#count");
 const emptyState = document.querySelector("#empty-state");
 const showMoreButton = document.querySelector("#show-more");
-const portfolioState = { category: "all", technology: "all", sortBy: "default", limit: 4 };
+const searchInput = document.querySelector("#project-search");
+const clearSearchButton = document.querySelector("#clear-search");
+const portfolioState = { query: "", category: "all", technology: "all", sortBy: "default", limit: 4 };
+
+// Задания 03–04 лабораторной №13. Пустой запрос возвращает копию полного списка.
+function searchProjects(projectList, query = "") {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) return [...projectList];
+  return projectList.filter(project =>
+    project.title.toLowerCase().includes(normalizedQuery) ||
+    project.description.toLowerCase().includes(normalizedQuery) ||
+    project.technologies.some(technology => technology.toLowerCase().includes(normalizedQuery))
+  );
+}
 
 // Задания 12–14. Счётчик, пагинация и пустое состояние используют один результат.
 function updateCounter(count) {
@@ -548,13 +563,28 @@ function updateEmptyState(filteredProjects) {
 
 // Задание 15. Все события меняют состояние и вызывают единую функцию обновления.
 function updateProjects() {
-  let filteredProjects = filterProjects(projects, portfolioState.category);
+  let filteredProjects = searchProjects(projects, portfolioState.query);
+  filteredProjects = filterProjects(filteredProjects, portfolioState.category);
   filteredProjects = filterByTechnology(filteredProjects, portfolioState.technology);
   filteredProjects = sortProjects(filteredProjects, portfolioState.sortBy);
   renderProjects(filteredProjects, portfolioState.limit);
   updateCounter(filteredProjects.length);
   updateEmptyState(filteredProjects);
 }
+searchInput.addEventListener("input", () => {
+  portfolioState.query = searchInput.value;
+  portfolioState.limit = 4;
+  limit = 4;
+  updateProjects();
+});
+clearSearchButton.addEventListener("click", () => {
+  searchInput.value = "";
+  portfolioState.query = "";
+  portfolioState.limit = 4;
+  limit = 4;
+  updateProjects();
+  searchInput.focus();
+});
 categoryButtons.forEach(button => {
   button.addEventListener("click", event => {
     const selectedButton = event.currentTarget;
@@ -596,6 +626,166 @@ greetButton.addEventListener("click", () => {
 });
 visitorNameInput.addEventListener("keydown", event => {
   if (event.key === "Enter") greetButton.click();
+});
+
+// =========================================================
+// ЛАБОРАТОРНАЯ РАБОТА №13 — ПОИСК, ФОРМЫ И ВАЛИДАЦИЯ
+// Все обращения с данными остаются локальными: сервер и хранилище не нужны.
+// =========================================================
+console.log("--- ЛАБОРАТОРНАЯ РАБОТА №13 ---");
+
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#contact-name");
+const emailInput = document.querySelector("#contact-email");
+const phoneInput = document.querySelector("#contact-phone");
+const serviceInput = document.querySelector("#contact-service");
+const messageInput = document.querySelector("#contact-message");
+const agreementInput = document.querySelector("#contact-agreement");
+const messageCount = document.querySelector("#message-count");
+const formFeedback = document.querySelector("#form-feedback");
+
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const phoneError = document.querySelector("#phone-error");
+const serviceError = document.querySelector("#service-error");
+const messageError = document.querySelector("#message-error");
+const agreementError = document.querySelector("#agreement-error");
+
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe = /^\+996\d{9}$/;
+
+function showResult(input, error, message) {
+  error.textContent = message;
+  input.classList.toggle("invalid", message !== "");
+  input.classList.toggle("valid", message === "");
+  input.setAttribute("aria-invalid", String(message !== ""));
+  return message === "";
+}
+
+function validateName() {
+  const value = nameInput.value.trim();
+  const valid = value.length >= 2 && value.length <= 50 && nameRe.test(value);
+  return showResult(nameInput, nameError, valid ? "" : "Введите имя длиной 2–50 символов: только буквы, пробелы и дефисы.");
+}
+
+function validateEmail() {
+  const value = emailInput.value.trim();
+  const valid = emailRe.test(value);
+  if (valid) emailInput.value = value;
+  return showResult(emailInput, emailError, valid ? "" : "Введите email в формате name@example.com.");
+}
+
+function normalizedPhone() {
+  return phoneInput.value.trim().replace(/[\s()-]/g, "");
+}
+
+function validatePhone() {
+  const value = normalizedPhone();
+  const valid = phoneRe.test(value);
+  if (valid) phoneInput.value = `+996 (${value.slice(4, 7)}) ${value.slice(7, 10)}-${value.slice(10, 13)}`;
+  return showResult(phoneInput, phoneError, valid ? "" : "Введите номер Кыргызстана: +996 и ещё 9 цифр.");
+}
+
+function validateService() {
+  const valid = serviceInput.value !== "";
+  return showResult(serviceInput, serviceError, valid ? "" : "Выберите услугу из списка.");
+}
+
+function validateMessage() {
+  const length = messageInput.value.trim().length;
+  const valid = length >= 10 && length <= 500;
+  return showResult(messageInput, messageError, valid ? "" : "Сообщение должно содержать от 10 до 500 символов.");
+}
+
+function validateAgreement() {
+  const valid = agreementInput.checked;
+  return showResult(agreementInput, agreementError, valid ? "" : "Поставьте отметку согласия, чтобы отправить форму.");
+}
+
+function updateMessageCount() {
+  messageCount.textContent = `${messageInput.value.length} / 500`;
+}
+
+function getNationalDigits(value) {
+  let digits = value.replace(/\D/g, "");
+  if (digits.startsWith("996")) digits = digits.slice(3);
+  return digits.slice(0, 9);
+}
+
+function formatPhone(digits) {
+  const nationalDigits = getNationalDigits(digits);
+  if (!nationalDigits) return "";
+  let result = `+996 (${nationalDigits.slice(0, 3)}`;
+  if (nationalDigits.length > 3) result += `) ${nationalDigits.slice(3, 6)}`;
+  if (nationalDigits.length > 6) result += `-${nationalDigits.slice(6, 9)}`;
+  return result;
+}
+
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = formatPhone(phoneInput.value);
+});
+
+// Backspace сразу после пробела или скобки также удаляет предыдущую цифру.
+phoneInput.addEventListener("keydown", event => {
+  const start = phoneInput.selectionStart;
+  const end = phoneInput.selectionEnd;
+  if (event.key !== "Backspace" || start !== end || start === 0 || /\d/.test(phoneInput.value[start - 1])) return;
+  event.preventDefault();
+  const digits = getNationalDigits(phoneInput.value);
+  const digitsBeforeCaret = (phoneInput.value.slice(0, start).match(/\d/g) || []).length - 3;
+  const removeAt = Math.max(0, Math.min(digits.length, digitsBeforeCaret) - 1);
+  const updatedDigits = digits.slice(0, removeAt) + digits.slice(removeAt + 1);
+  phoneInput.value = formatPhone(updatedDigits);
+});
+
+messageInput.addEventListener("input", updateMessageCount);
+updateMessageCount();
+
+// Задание 14. Значение dataset совпадает с option.value.
+document.querySelectorAll(".service-action").forEach(button => {
+  button.addEventListener("click", () => {
+    serviceInput.value = button.dataset.service;
+    document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
+    nameInput.focus({ preventScroll: true });
+  });
+});
+
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+  formFeedback.textContent = "";
+  formFeedback.classList.remove("success", "error");
+
+  // Все шесть проверок запускаются независимо: ошибки видны вместе.
+  const nameIsValid = validateName();
+  const emailIsValid = validateEmail();
+  const phoneIsValid = validatePhone();
+  const serviceIsValid = validateService();
+  const messageIsValid = validateMessage();
+  const agreementIsValid = validateAgreement();
+
+  if (!(nameIsValid && emailIsValid && phoneIsValid && serviceIsValid && messageIsValid && agreementIsValid)) {
+    formFeedback.textContent = "Проверьте поля, отмеченные сообщениями об ошибках.";
+    formFeedback.classList.add("error");
+    contactForm.querySelector("[aria-invalid='true']")?.focus();
+    return;
+  }
+
+  const data = Object.fromEntries(new FormData(contactForm));
+  console.log("Демо-данные формы:", data);
+  contactForm.reset();
+  updateMessageCount();
+  for (const [input, error] of [
+    [nameInput, nameError], [emailInput, emailError], [phoneInput, phoneError],
+    [serviceInput, serviceError], [messageInput, messageError], [agreementInput, agreementError]
+  ]) {
+    input.classList.remove("invalid", "valid");
+    input.setAttribute("aria-invalid", "false");
+    error.textContent = "";
+  }
+  updateMessageCount();
+  formFeedback.textContent = "Спасибо! Форма проверена и обработана в демонстрационном режиме, без отправки на сервер.";
+  formFeedback.classList.add("success");
 });
 
 
