@@ -17,18 +17,17 @@
 
 ## GitHub
 
-Локальная история готова. `origin` указывает на `https://github.com/asaprockymygoat/growing-landing.git`. Для публикации создайте по этому адресу пустой репозиторий (без README, `.gitignore` и лицензии), затем выполните в этой папке:
+Создан приватный пустой репозиторий `asaprockymygoat/growing-landing` без README, `.gitignore` и лицензии. Локальная ветка `main` со всей историей проекта отправлена туда. `origin` указывает на `https://github.com/asaprockymygoat/growing-landing.git`.
+
+Чтобы проверить ветку, получить последние изменения и посмотреть историю:
 
 ```bash
-git config user.name "Ваше имя"
-git config user.email "Ваш email GitHub"
 git remote -v
-git branch -M main
-git push -u origin main
+git branch --show-current
 git pull --ff-only origin main
 git log --oneline
 ```
 
-Перед отправкой проверьте, что в репозитории нет паролей, токенов и настоящих персональных данных. Текущие локальные коммиты имеют учебного автора `Growing Landing Student`; команда `git config` задаёт автора для следующих коммитов. Публикация ещё не выполнена: сначала нужно создать указанный пустой репозиторий и выбрать его видимость.
+Текущие локальные коммиты имеют учебного автора `Growing Landing Student`. Для будущих коммитов настройте `git config user.name` и `git config user.email` на своё имя и email GitHub. Перед новыми отправками проверьте, что в проект не попали пароли или токены.
 
 Список пунктов и вопросы для защиты находятся в [LAB13-CHECKLIST.md](LAB13-CHECKLIST.md).
