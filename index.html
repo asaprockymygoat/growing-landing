@@ -116,9 +116,16 @@
     <section class="section container" id="projects">
     <div class="section-heading">
         <div><p class="section-label">03 / Портфолио</p><h2>Избранные <em>проекты.</em></h2></div>
-        <p class="section-intro">12 учебных проектов. Выбирайте категорию, технологии и порядок сортировки.</p>
+        <p class="section-intro">Ищите по названию, описанию или технологии, а затем уточняйте результаты фильтрами.</p>
     </div>
     <div class="portfolio-controls" aria-label="Фильтры проектов">
+        <div class="search-field">
+            <label for="project-search">Поиск по проектам</label>
+            <div class="search-controls">
+                <input id="project-search" type="search" placeholder="Например, React или магазин" autocomplete="off">
+                <button class="button button-outline" id="clear-search" type="button" aria-label="Очистить поиск">Очистить</button>
+            </div>
+        </div>
         <div class="portfolio-filters" id="project-filters" role="group" aria-label="Категория проекта">
             <button type="button" class="category active" data-category="all" aria-pressed="true">Все</button>
             <button type="button" class="category" data-category="landing" aria-pressed="false">Лендинги</button>
@@ -138,7 +145,7 @@
     </div>
     <p class="projects-count" id="count" aria-live="polite"></p>
     <div class="projects-grid" id="projects-list" aria-live="polite"></div>
-    <p class="empty-state hidden" id="empty-state" role="status">По выбранным фильтрам проектов нет. Измените категорию или технологию.</p>
+    <p class="empty-state hidden" id="empty-state" role="status">Подходящих проектов нет. Измените запрос или фильтры.</p>
     <button type="button" class="button button-outline show-more" id="show-more">Показать ещё</button>
 </section>
 <section class="section section-soft" id="statistics">
@@ -233,31 +240,44 @@
         <div class="container contact-grid">
             <div><p class="section-label">08 / Контакты</p>
                 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
-                <p>Контактная форма пока демонстрационная. На лекции №10 добавим проверку имени, email, телефона и
-                    сообщения, в том числе через RegExp.</p><a href="mailto:student.demo@example.com" class="contact-email"><span
+                <p>Опишите задачу, и мы подберём подходящую услугу. Форма проверяет данные и показывает локальное подтверждение.</p><a href="mailto:student.demo@example.com" class="contact-email"><span
                     id="contact-email-value">student.demo@example.com</span> ↗</a></div>
-            <form class="contact-form" id="contact-form"><label for="contact-name">Ваше имя</label><input
-                    id="contact-name" name="name" type="text" placeholder="Как вас зовут?"><small class="field-error"
-                                                                                                  id="name-error"
-                                                                                                  aria-live="polite"></small><label
-                    for="contact-email">Email</label><input id="contact-email" name="email" type="email"
-                                                            placeholder="example@mail.com"><small class="field-error"
-                                                                                                  id="email-error"
-                                                                                                  aria-live="polite"></small><label
-                    for="contact-phone">Телефон (+996)</label><input id="contact-phone" name="phone" type="tel"
-                                                                     placeholder="+996700123456"
-                                                                     autocomplete="tel"><small class="field-error"
-                                                                                               id="phone-error"
-                                                                                               aria-live="polite"></small><label
-                    for="contact-message">Сообщение</label><textarea id="contact-message" name="message" rows="4"
-                                                                     placeholder="Расскажите о проекте"></textarea><small
-                    class="field-error" id="message-error" aria-live="polite"></small>
-                <button class="button button-primary" type="submit" disabled title="Активируем на лекции №10">Отправить
-                    сообщение ↗
-                </button>
-                <p class="form-note">Пока кнопка отключена. Проверку и обработчик submit студенты добавят на лекции
-                    №10.</p>
-                <p id="form-feedback" aria-live="polite"></p></form>
+            <form class="contact-form" id="contact-form" novalidate>
+                <label for="contact-name">Ваше имя</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Как вас зовут?" required aria-describedby="name-error">
+                <small class="field-error" id="name-error" aria-live="polite"></small>
+
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="example@mail.com" required aria-describedby="email-error">
+                <small class="field-error" id="email-error" aria-live="polite"></small>
+
+                <label for="contact-phone">Телефон (+996)</label>
+                <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996 (700) 123-456" required aria-describedby="phone-error">
+                <small class="field-error" id="phone-error" aria-live="polite"></small>
+
+                <label for="contact-service">Какая услуга нужна?</label>
+                <select id="contact-service" name="service" required aria-describedby="service-error">
+                    <option value="">Выберите услугу</option>
+                    <option value="landing">Лендинг</option>
+                    <option value="responsive">Адаптивная вёрстка</option>
+                    <option value="interactive">Интерактивные решения</option>
+                </select>
+                <small class="field-error" id="service-error" aria-live="polite"></small>
+
+                <label for="contact-message">Сообщение</label>
+                <textarea id="contact-message" name="message" rows="4" maxlength="500" placeholder="Расскажите о проекте" required aria-describedby="message-error message-count"></textarea>
+                <div class="message-meta"><small class="field-error" id="message-error" aria-live="polite"></small><small id="message-count" aria-live="polite">0 / 500</small></div>
+
+                <label class="agreement-label" for="contact-agreement">
+                    <input id="contact-agreement" name="agreement" type="checkbox" required aria-describedby="agreement-error">
+                    <span>Согласен(на) на обработку данных для ответа на сообщение</span>
+                </label>
+                <small class="field-error" id="agreement-error" aria-live="polite"></small>
+
+                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
+                <p class="form-note">Демо-форма не отправляет данные на сервер.</p>
+                <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 </main>
