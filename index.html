@@ -6,7 +6,7 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/script.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
 </head>
 <body>
 <header class="header" id="top">
@@ -16,7 +16,7 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#blog">Blog</a><a href="#contact">Контакты</a>
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle" title="Переключить тему" aria-pressed="false"
                 aria-label="Переключить тему">☾
@@ -80,8 +80,7 @@
                 <div class="pill-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
                 <p class="about-next">Город: <span id="developer-city">Бишкек</span></p>
                 <p>Email: <span id="developer-email">student.demo@example.com</span></p>
-                <p class="about-next">На лекции №6 создадим отдельную страницу <code>about.html</code>.</p><span
-                    class="about-link-placeholder">Подробнее обо мне ↗ <small>появится на лекции №6</small></span></div>
+                <p class="about-next">Учебный проект по веб-разработке.</p><a class="about-link-placeholder" href="#projects">Подробнее о проектах ↗</a></div>
             <aside class="learning-panel"><p class="learning-caption">ПРОГРЕСС КУРСА</p>
                 <div class="progress-label"><strong>Growing Landing</strong><span>Старт</span></div>
                 <div class="progress-track"><span></span></div>
@@ -94,9 +93,10 @@
             <div class="section-heading">
                 <div><p class="section-label">02 / Чем занимаюсь</p>
                     <h2>Что я могу <em>создать.</em></h2></div>
-                <p class="section-intro">Пока карточки статические. Позже будем управлять содержимым с помощью
-                    JavaScript.</p></div>
-            <div class="cards" id="services-list">
+                <p class="section-intro">Карточки загружаются из JSON.</p></div>
+            <p data-content-status="services" role="status">Загрузка…</p>
+            <button type="button" class="button button-outline content-retry" hidden>Повторить</button>
+            <div class="cards" id="services-list" data-content-list="services" hidden>
                 <article class="service-card"><span class="service-icon">◈</span><span class="card-number">01</span>
                     <h3>Лендинги</h3>
                     <p>Современные одностраничные сайты с понятной структурой.</p><span class="card-arrow">↗</span>
@@ -143,8 +143,11 @@
             </select>
         </label>
     </div>
+    <button type="button" class="button button-outline" id="favorites-toggle" aria-pressed="false">♡ Избранное (<span id="favorite-count">0</span>)</button>
+    <p data-content-status="projects" role="status">Загрузка…</p>
+    <button type="button" class="button button-outline content-retry" hidden>Повторить</button>
     <p class="projects-count" id="count" aria-live="polite"></p>
-    <div class="projects-grid" id="projects-list" aria-live="polite"></div>
+    <div class="projects-grid" id="projects-list" data-content-list="projects" hidden aria-live="polite"></div>
     <p class="empty-state hidden" id="empty-state" role="status">Подходящих проектов нет. Измените запрос или фильтры.</p>
     <button type="button" class="button button-outline show-more" id="show-more">Показать ещё</button>
 </section>
@@ -202,6 +205,9 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Три учебных отзыва переключаются по кругу кнопками слайдера.</p></div>
+            <p data-content-status="reviews" role="status">Загрузка…</p>
+            <button type="button" class="button button-outline content-retry" hidden>Повторить</button>
+            <div class="reviews-slider" data-content-list="reviews" hidden>
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
                 <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
@@ -217,6 +223,7 @@
                     <button type="button" id="prev-review" class="slider-prev" aria-label="Предыдущий отзыв">←</button>
                     <button type="button" id="next-review" class="slider-next" aria-label="Следующий отзыв">→</button>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -234,6 +241,19 @@
                 </div>
                 <small>Имя выводится с помощью функции, принимающей параметр.</small></div>
         </div>
+    </section>
+
+    <section class="section container" id="blog">
+        <div class="section-heading"><div><p class="section-label">09 / Blog</p><h2>Публикации <em>и обсуждения.</em></h2></div></div>
+        <div class="blog-controls">
+            <label>Поиск <input id="blog-search" type="search" placeholder="Название публикации"></label>
+            <label>Автор <select id="blog-author"><option value="all">Все авторы</option></select></label>
+        </div>
+        <p id="blog-status" role="status">Загрузка Blog…</p>
+        <button id="blog-retry" class="button button-outline" type="button" hidden>Повторить</button>
+        <div id="blog-list" class="blog-grid" hidden></div>
+        <button id="blog-more" type="button" class="button button-outline" hidden>Показать ещё</button>
+        <p><a href="./api-demo.html">Проверить HTTP-методы (лабораторная №15) ↗</a></p>
     </section>
 
     <section class="section contact-section" id="contact">
@@ -274,16 +294,18 @@
                 </label>
                 <small class="field-error" id="agreement-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
+                <label for="demo-result">Сценарий проверки формы</label>
+                <select id="demo-result"><option value="success">Успех</option><option value="error">Ошибка</option></select>
+                <button id="send-btn" class="button button-primary" type="submit">Отправить сообщение ↗</button>
                 <p class="form-note">Демо-форма не отправляет данные на сервер.</p>
-                <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden><span class="spinner" id="form-spinner" hidden></span> <span id="status-text"></span></p>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · Открытий в этой вкладке: <span id="visit-count">0</span></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>

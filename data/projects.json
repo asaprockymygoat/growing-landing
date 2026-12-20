@@ -1,0 +1,168 @@
+[
+  {
+    "id": "p01",
+    "title": "Creative Studio",
+    "description": "Лендинг креативной студии с выразительной типографикой.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/project-01.svg"
+  },
+  {
+    "id": "p02",
+    "title": "Green Living",
+    "description": "Адаптивная страница бренда экологичных товаров.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/project-02.svg"
+  },
+  {
+    "id": "p03",
+    "title": "North Travel",
+    "description": "Промостраница путешествий с подборкой маршрутов.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/project-03.svg"
+  },
+  {
+    "id": "p04",
+    "title": "Urban Architecture",
+    "description": "Портфолио архитектурного бюро и его работ.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/projects/project-04.svg"
+  },
+  {
+    "id": "p05",
+    "title": "Daily Market",
+    "description": "Витрина продуктов с понятной навигацией по каталогу.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/project-05.svg"
+  },
+  {
+    "id": "p06",
+    "title": "Book Nook",
+    "description": "Онлайн-магазин книг с карточками и подборками.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/project-06.svg"
+  },
+  {
+    "id": "p07",
+    "title": "Forma Wear",
+    "description": "Магазин одежды с каталогом сезонной коллекции.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 3,
+    "year": 2024,
+    "image": "images/projects/project-07.svg"
+  },
+  {
+    "id": "p08",
+    "title": "Home Objects",
+    "description": "Каталог предметов для дома и интерьера.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 4,
+    "year": 2023,
+    "image": "images/projects/project-08.svg"
+  },
+  {
+    "id": "p09",
+    "title": "Focus Planner",
+    "description": "Приложение-планировщик для ежедневных задач.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/project-09.svg"
+  },
+  {
+    "id": "p10",
+    "title": "Weather Notes",
+    "description": "Небольшое приложение для заметок о погоде.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/project-10.svg"
+  },
+  {
+    "id": "p11",
+    "title": "Budget Buddy",
+    "description": "Личный бюджет с обзором расходов и целей.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2024,
+    "image": "images/projects/project-11.svg"
+  },
+  {
+    "id": "p12",
+    "title": "Study Timer",
+    "description": "Таймер учебных сессий с перерывами.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2023,
+    "image": "images/projects/project-12.svg"
+  }
+]

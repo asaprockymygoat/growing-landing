@@ -1733,3 +1733,67 @@ body,
         width: 100%;
     }
 }
+
+/* Лабораторные 14–15 */
+.favorite-button {
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-top: .75rem;
+}
+.favorite-button[aria-pressed="true"] { color: #d43d70; border-color: #d43d70; }
+#favorites-toggle[aria-pressed="true"] { background: #6b4de6; color: white; }
+.blog-controls { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.blog-controls label { display: grid; gap: .4rem; flex: 1 1 14rem; }
+.blog-controls input, .blog-controls select {
+    min-width: 0;
+    width: 100%;
+    padding: .8rem;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+}
+.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+}
+.blog-card p { margin: 0; }
+.blog-card .button { margin-top: auto; }
+.blog-comments { width: 100%; }
+.blog-comment { border-top: 1px solid var(--border); padding: .75rem 0; }
+[data-state="error"] { color: #b91c1c; }
+:root[data-theme="dark"] [data-state="error"] { color: #ffc4cf; }
+.form-feedback.loading, .form-feedback.error { padding: .8rem; border-radius: .7rem; }
+.form-feedback.loading { background: #403465; color: #e2d7ff; }
+.form-feedback.error { background: #542937; color: #ffd2db; }
+.spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid #bbaaff;
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: form-spin 1s linear infinite;
+    vertical-align: middle;
+}
+@keyframes form-spin { to { transform: rotate(360deg); } }
+.contact-form button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 60rem) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 38rem) { .blog-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
