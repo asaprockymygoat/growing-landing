@@ -2,6 +2,10 @@
 
 Учебное портфолио веб-разработчика. Проект продолжает лабораторные №13–15 и использует HTML, CSS и JavaScript без сторонних библиотек.
 
+**Сайт:** [Growing Landing на GitHub Pages](https://asaprockymygoat.github.io/growing-landing/)
+
+![Главная страница опубликованного Growing Landing](./docs/site-preview.jpg)
+
 ## Запуск
 
 Откройте папку проекта в VS Code, установите расширение Live Server и выберите **Open with Live Server** для `index.html`.
@@ -48,6 +52,6 @@ python -m http.server 8000
 
 ## GitHub Pages
 
-Репозиторий [growing-landing](https://github.com/asaprockymygoat/growing-landing) хранит историю проекта. Для публикации с доступным тарифом Pages откройте **Settings → Pages → Deploy from a branch → main → / (root) → Save**. После успешного запуска в Actions GitHub покажет адрес сайта. Публикация сайта делает его содержимое доступным посетителям.
+Репозиторий [growing-landing](https://github.com/asaprockymygoat/growing-landing) хранит историю проекта. Pages опубликован из ветки `main`, папка `/ (root)`. После отправки изменений GitHub обновляет сайт автоматически. Статус публикации доступен в Actions.
 
 После изменений выполните `git status`, `git add`, `git commit` и `git push`. Проверьте результат в Actions и обновите страницу сайта.
